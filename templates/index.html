@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-section p-5 rounded-4 shadow-lg border-start border-5 border-warning mt-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-3 fw-800 text-white mb-2">Crime Data Pipeline</h1>
+            <p class="lead text-light-50 opacity-75 mb-4">Advanced analytical processing for CPD records (2015-2023). Seamlessly transition from raw CSV data to actionable intelligence.</p>
+        </div>
+        <div class="col-lg-4 text-end d-none d-lg-block">
+            <i class="fa-solid fa-building-shield fa-8x text-white opacity-25"></i>
+        </div>
+    </div>
+    
+    <div class="row g-4 mt-2">
+        <div class="col-md-3">
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+                    <div class="icon-box mb-3"><i class="fa-solid fa-database text-primary"></i></div>
+                    <h5 class="fw-bold">Ingestion</h5>
+                    <p class="small text-muted">Clean and stage CSV data into high-performance SQLite.</p>
+                    <a href="/usecase1" class="btn btn-outline-primary btn-sm rounded-pill px-3">Process Data</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+                    <div class="icon-box mb-3"><i class="fa-solid fa-chart-pie text-success"></i></div>
+                    <h5 class="fw-bold">Visualization</h5>
+                    <p class="small text-muted">Interactive geospatial heatmaps and trend analysis.</p>
+                    <a href="/usecase2" class="btn btn-outline-success btn-sm rounded-pill px-3">View Charts</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+                    <div class="icon-box mb-3"><i class="fa-solid fa-microchip text-info"></i></div>
+                    <h5 class="fw-bold">Statistics</h5>
+                    <p class="small text-muted">IQR Outlier detection and hourly intensity insights.</p>
+                    <a href="/usecase3" class="btn btn-outline-info btn-sm rounded-pill px-3">Get Insights</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+                    <div class="icon-box mb-3"><i class="fa-solid fa-file-export text-danger"></i></div>
+                    <h5 class="fw-bold">Reporting</h5>
+                    <p class="small text-muted">SQL Warehouse views and automated CSV export.</p>
+                    <a href="/usecase4" class="btn btn-outline-danger btn-sm rounded-pill px-3">Export SQL</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

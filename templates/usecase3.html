@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="blue-header">UC 3: Statistical Analysis & Outliers</h2>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card p-3 shadow-sm">
+            <h6 class="fw-bold">Hourly Crime Intensity</h6>
+            <img src="{{ url_for('static', filename='charts/uc3_hourly.png') }}" class="img-fluid rounded border">
+            <div class="alert alert-info mt-3 border-0 py-2">
+                <i class="fa-solid fa-magnifying-glass me-2"></i> <strong>Observation:</strong> Crime intensity is significantly higher during peak evening and night hours.
+            </div>
+            <p class="mt-2 small">Calculated Peak Crime Hour: <strong>{{ stats.peak_hour }}:00</strong></p>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger border-0">Community Outliers (IQR Method)</div>
+            <div class="card-body">
+                <img src="{{ url_for('static', filename='charts/uc3_boxplot.png') }}" class="img-fluid mb-3">
+                <div class="alert alert-info border-0 py-2">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i> <strong>Observation:</strong> The highlighted community areas represent statistical outliers needing resource allocation.
+                </div>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item">Mean Crimes per Area: {{ stats.mean }}</li>
+                    <li class="list-group-item">Median Crimes per Area: {{ stats.median }}</li>
+                    <li class="list-group-item text-danger fw-bold">Extreme Outlier: {{ stats.outlier_area }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="card p-3 shadow-sm">
+            <h6 class="fw-bold">Multivariate Correlation Heatmap</h6>
+            <img src="{{ url_for('static', filename='charts/uc3_correlation.png') }}" class="img-fluid rounded border">
+            <div class="alert alert-info mt-3 border-0 py-2">
+                <i class="fa-solid fa-magnifying-glass me-2"></i> <strong>Observation:</strong> Most numerical variables exhibit weak correlation, suggesting crime is multi-factorial.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

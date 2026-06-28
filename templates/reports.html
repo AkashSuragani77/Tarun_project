@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="blue-header mb-0">Official Reporting Center</h2>
+    <a href="/dashboard" class="btn btn-outline-primary rounded-pill btn-sm">Refresh Dashboard</a>
+</div>
+
+<div class="row g-4">
+    {% set reports = [
+        {'id': 'full_dataset', 'title': 'Master Dataset', 'icon': 'fa-file-csv', 'color': 'primary', 'desc': 'Complete cleaned crime dataset.'},
+        {'id': 'yearly_report', 'title': 'Crime Trend Report', 'icon': 'fa-calendar-check', 'color': 'success', 'desc': 'Yearly aggregation for trend modeling.'},
+        {'id': 'arrest_report', 'title': 'Arrest Audit', 'icon': 'fa-handcuffs', 'color': 'info', 'desc': 'Analysis of arrest distribution.'},
+        {'id': 'community_report', 'title': 'Community Analysis', 'icon': 'fa-building', 'color': 'warning', 'desc': 'Crime intensity per community area.'},
+        {'id': 'missing_values', 'title': 'Data Quality Report', 'icon': 'fa-clipboard-check', 'color': 'danger', 'desc': 'Audit logs of missing values.'},
+        {'id': 'crime_types', 'title': 'SQL Warehouse Export', 'icon': 'fa-database', 'color': 'dark', 'desc': 'Top crime types from SQL views.'}
+    ] %}
+
+    {% for r in reports %}
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm report-card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-light-{{r.color}} p-3 rounded me-3 text-{{r.color}}">
+                        <i class="fa-solid {{r.icon}} fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0">{{r.title}}</h5>
+                        <span class="badge bg-light text-success border small">Ready for Export</span>
+                    </div>
+                </div>
+                <p class="small text-muted">{{r.desc}}</p>
+                <a href="/export/{{r.id}}" class="btn btn-{{r.color}} w-100 rounded-pill mt-2">
+                    <i class="fa-solid fa-download me-2"></i> Download CSV
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

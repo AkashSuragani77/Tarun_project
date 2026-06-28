@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="blue-header mb-4">UC 2: Exploratory Visualization</h2>
+
+<div class="row g-4">
+    <!-- Chart 1: Annual Crime Trend -->
+    <div class="col-md-8">
+        <div class="card p-3 shadow-sm h-100">
+            <h6 class="fw-bold text-primary"><i class="fa-solid fa-chart-line me-2"></i>Annual Crime Trend (2015-2023)</h6>
+            <img src="{{ url_for('static', filename='charts/uc2_trend.png') }}" class="img-fluid rounded border mb-3">
+            
+            <div class="observation-box p-3 bg-light rounded border-start border-primary border-4">
+                <div class="mb-2">
+                    <span class="badge bg-primary">Observation</span>
+                    <p class="small mb-0 mt-1">Crime incidents exhibit fluctuations across the 2015-2023 window, with specific peaks and troughs identified in the temporal line.</p>
+                </div>
+                <div class="mb-2">
+                    <span class="badge bg-success">Interpretation</span>
+                    <p class="small mb-0 mt-1">The data suggests that crime volume is not static and may be influenced by external socio-economic factors or policy changes during specific years.</p>
+                </div>
+                <div>
+                    <span class="badge bg-danger">Business Insight</span>
+                    <p class="small mb-0 mt-1">Strategic resource planning should account for these yearly cycles to ensure adequate police presence during predicted high-volume years.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 2: Arrest Distribution -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm h-100">
+            <h6 class="fw-bold text-primary"><i class="fa-solid fa-chart-pie me-2"></i>Arrest Distribution</h6>
+            <img src="{{ url_for('static', filename='charts/uc2_arrest.png') }}" class="img-fluid mb-3">
+            
+            <div class="observation-box p-3 bg-light rounded border-start border-success border-4">
+                <div class="mb-2">
+                    <span class="badge bg-primary">Observation</span>
+                    <p class="small mb-0 mt-1">A significant portion of reported crimes (approx. 70%) do not immediately result in an arrest.</p>
+                </div>
+                <div class="mb-2">
+                    <span class="badge bg-success">Interpretation</span>
+                    <p class="small mb-0 mt-1">Low arrest rates in certain categories might indicate "cold" reports or crimes discovered after the perpetrator has fled.</p>
+                </div>
+                <div>
+                    <span class="badge bg-danger">Business Insight</span>
+                    <p class="small mb-0 mt-1">Improving the arrest-to-incident ratio requires enhanced forensic data collection at the scene of property crimes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 3: Top 10 Crime Categories -->
+    <div class="col-md-12">
+        <div class="card p-3 shadow-sm">
+            <h6 class="fw-bold text-primary"><i class="fa-solid fa-list-ol me-2"></i>Top 10 Crime Categories</h6>
+            <img src="{{ url_for('static', filename='charts/uc2_categories.png') }}" class="img-fluid rounded border mb-3">
+            
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-2 border-start border-primary border-3 bg-light">
+                        <span class="fw-bold small text-primary">Observation</span>
+                        <p class="small mb-0">Theft, Battery, and Criminal Damage emerge as the three most frequent incident types recorded.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 border-start border-success border-3 bg-light">
+                        <span class="fw-bold small text-success">Interpretation</span>
+                        <p class="small mb-0">Chicago's crime profile is heavily weighted toward property-related offenses and interpersonal conflicts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 border-start border-danger border-3 bg-light">
+                        <span class="fw-bold small text-danger">Business Insight</span>
+                        <p class="small mb-0">Specialized task forces should be prioritized for "Theft" prevention to have the largest impact on total crime volume.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 4: Heatmap -->
+    <div class="col-md-12">
+        <div class="card p-3 shadow-sm mb-4">
+            <h6 class="fw-bold text-primary"><i class="fa-solid fa-calendar-days me-2"></i>Crime Frequency Heatmap (Month vs Day)</h6>
+            <img src="{{ url_for('static', filename='charts/uc2_heatmap.png') }}" class="img-fluid rounded border mb-3">
+            
+            <div class="observation-box p-3 bg-light rounded border-start border-warning border-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <span class="badge bg-primary mb-2">Observation</span>
+                        <p class="small">The heatmap indicates higher density clusters during the summer months and on weekends.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge bg-success mb-2">Interpretation</span>
+                        <p class="small">Warmer weather and increased weekend social activity correlate directly with higher incident reporting.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge bg-danger mb-2">Business Insight</span>
+                        <p class="small">CPD should implement "Seasonal Patrol Scaling," increasing beat officers during June-August weekends.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

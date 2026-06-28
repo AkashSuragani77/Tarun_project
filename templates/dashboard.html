@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Header & Filters -->
+<div class="row align-items-center mb-4 g-3">
+    <div class="col-md-4">
+        <h2 class="blue-header mb-0">System Dashboard</h2>
+    </div>
+    <div class="col-md-8">
+        <form action="/dashboard" method="GET" class="row g-2 justify-content-end">
+            <div class="col-auto">
+                <select name="year" class="form-select form-select-sm">
+                    <option value="All">All Years</option>
+                    {% for y in filters.years %}<option value="{{y}}">{{y}}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <select name="type" class="form-select form-select-sm">
+                    <option value="All">All Crime Types</option>
+                    {% for t in filters.types %}<option value="{{t}}">{{t}}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary btn-sm px-3">Apply Filters</button>
+                <a href="/dashboard" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-rotate"></i> Refresh</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- KPI Row 1: Crime Metrics -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm border-start border-primary border-5">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stats-val">{{ stats.total_crimes }}</div>
+                        <div class="text-uppercase text-muted fw-bold small">Total Incidents</div>
+                    </div>
+                    <div class="bg-light-blue p-3 rounded-circle"><i class="fa-solid fa-shield-virus fa-2x text-primary"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm border-start border-success border-5">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stats-val text-success">{{ stats.total_arrests }}</div>
+                        <div class="text-uppercase text-muted fw-bold small">Total Arrests</div>
+                    </div>
+                    <div class="bg-light-green p-3 rounded-circle"><i class="fa-solid fa-handcuffs fa-2x text-success"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm border-start border-info border-5">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stats-val text-info">{{ stats.arrest_rate }}%</div>
+                        <div class="text-uppercase text-muted fw-bold small">Arrest Rate Efficiency</div>
+                    </div>
+                    <div class="bg-light-info p-3 rounded-circle"><i class="fa-solid fa-percent fa-2x text-info"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- KPI Row 2: Data & Database Status -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm">
+            <div class="card-body py-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="h4 fw-800 mb-0">{{ stats.rows }} Rows</div>
+                        <div class="text-muted small">Dimensions: {{ stats.cols }} Columns</div>
+                    </div>
+                    <i class="fa-solid fa-table text-muted fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm">
+            <div class="card-body py-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="h4 fw-800 mb-0">{{ stats.unique_types }} Categories</div>
+                        <div class="text-muted small">Processed Successfully</div>
+                    </div>
+                    <i class="fa-solid fa-tags text-muted fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card border-0 shadow-sm {% if stats.db_status.connected %}bg-white{% else %}bg-light text-muted{% endif %}">
+            <div class="card-body py-3">
+                <h6 class="fw-bold mb-2">Database Status</h6>
+                <div class="d-flex align-items-center mb-1">
+                    <span class="badge {% if stats.db_status.connected %}bg-success{% else %}bg-danger{% endif %} me-2">
+                        {{ stats.db_status.health }}
+                    </span>
+                    <small>Tables: {{ stats.db_status.tables }} | Views: {{ stats.db_status.views }}</small>
+                </div>
+                <div class="small text-muted mt-1">Last Sync: {{ stats.db_status.last_refresh }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Architecture Pipeline -->
+<h4 class="blue-header mb-4">End-to-End Data Pipeline</h4>
+<div class="card border-0 shadow-sm mb-5">
+    <div class="card-body p-4">
+        <div class="row text-center align-items-center">
+            <div class="col">
+                <i class="fa-solid fa-file-csv fa-2x text-muted mb-2"></i>
+                <div class="fw-bold small">Raw CSV</div>
+            </div>
+            <div class="col-auto text-warning"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="col">
+                <i class="fa-solid fa-broom fa-2x text-primary mb-2"></i>
+                <div class="fw-bold small">Data Cleaning</div>
+            </div>
+            <div class="col-auto text-warning"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="col">
+                <i class="fa-solid fa-database fa-2x text-success mb-2"></i>
+                <div class="fw-bold small">SQLite Store</div>
+            </div>
+            <div class="col-auto text-warning"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="col">
+                <i class="fa-solid fa-chart-line fa-2x text-info mb-2"></i>
+                <div class="fw-bold small">Pandas Viz</div>
+            </div>
+            <div class="col-auto text-warning"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="col">
+                <div class="p-2 bg-dark text-white rounded">
+                    <i class="fa-solid fa-desktop fa-lg mb-1"></i>
+                    <div class="fw-bold" style="font-size: 0.7rem;">FLASK DASHBOARD</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

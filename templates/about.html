@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="card-header py-4 text-center">
+                <h2 class="mb-0 fw-800 text-uppercase tracking-widest">About the Project</h2>
+            </div>
+            <div class="card-body p-5">
+                <div class="mb-5">
+                    <h4 class="text-primary fw-bold"><i class="fa-solid fa-bullseye me-2"></i>Project Objective</h4>
+                    <p class="lead text-muted">
+                        Build an end-to-end Python data pipeline that ingests raw Chicago crime data, cleans and processes it, stores it in an optimized SQLite database, performs high-level analytical processing using Pandas and NumPy, generates visual insights using Matplotlib and Seaborn, and presents actionable reports through a professional Flask web application.
+                    </p>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <h4 class="text-primary fw-bold"><i class="fa-solid fa-layer-group me-2"></i>Technology Stack</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-brands fa-python text-muted me-2"></i>Python</span> <span class="badge bg-light text-dark border">Core Engine</span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-solid fa-flask text-muted me-2"></i>Flask</span> <span class="badge bg-light text-dark border">Web Framework</span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-solid fa-database text-muted me-2"></i>SQLite</span> <span class="badge bg-light text-dark border">Data Warehouse</span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-solid fa-brain text-muted me-2"></i>Pandas & NumPy</span> <span class="badge bg-light text-dark border">Analysis</span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-solid fa-chart-area text-muted me-2"></i>Matplotlib & Seaborn</span> <span class="badge bg-light text-dark border">Visuals</span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span><i class="fa-brands fa-bootstrap text-muted me-2"></i>Bootstrap 5</span> <span class="badge bg-light text-dark border">Frontend UI</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-primary fw-bold"><i class="fa-solid fa-diagram-next me-2"></i>Project Workflow</h4>
+                        <div class="workflow-vertical p-3 bg-light rounded-3">
+                            <div class="small fw-bold text-center">
+                                CSV FILES <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                CLEANING <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                SQLITE DB <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                ANALYTICS <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                VISUALIZATIONS <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                REPORTS <i class="fa-solid fa-arrow-down d-block my-1 text-warning"></i>
+                                DASHBOARD
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning border-0 shadow-sm d-flex align-items-center p-4">
+                    <i class="fa-solid fa-user-tie fa-3x me-4 text-primary"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Developer Information</h5>
+                        <p class="mb-0">This application was developed by <strong>Kanumareddy Tarun</strong> as a capstone data analytics solution for the Chicago Police Department Data Division.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

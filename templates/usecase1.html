@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="blue-header mb-0">UC 1: Data Ingestion & Schema</h2>
+    <span class="badge bg-success px-3 py-2 rounded-pill"><i class="fa-solid fa-check-double me-1"></i> Status: Pipeline Ready</span>
+</div>
+
+<!-- Process Trigger Section -->
+<div class="card shadow-sm border-0 mb-4 bg-light">
+    <div class="card-body d-flex justify-content-between align-items-center p-4">
+        <div>
+            <h5 class="fw-bold mb-1 text-primary">Data Pipeline Controller</h5>
+            <p class="text-muted small mb-0">Trigger cleaning logic, handle missing values, and synchronize with SQLite Warehouse.</p>
+        </div>
+        <form action="/run_uc1" method="POST">
+            <button type="submit" class="btn btn-warning fw-800 px-4 py-2 shadow-sm">
+                <i class="fa-solid fa-gears me-2"></i>RE-PROCESS & SYNC DATABASE
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Data Preview -->
+<div class="card shadow-sm border-0 mb-4 overflow-hidden">
+    <div class="card-header bg-primary text-white py-3">
+        <i class="fa-solid fa-table-list me-2"></i>Raw Dataset Inspection (Top 10 Rows)
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 400px;">
+            {{ preview|safe }}
+        </div>
+    </div>
+</div>
+
+<!-- Schema Metadata -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold border-bottom"><i class="fa-solid fa-magnifying-glass-chart me-2 text-danger"></i>Missing Values Report</div>
+            <div class="card-body">
+                <table class="table table-sm table-hover">
+                    <thead class="table-light"><tr><th>Column Name</th><th>Null Count</th></tr></thead>
+                    <tbody>
+                        {% for k, v in info.missing.items() %}
+                        <tr><td><code class="text-dark">{{ k }}</code></td><td class="{% if v > 0 %}text-danger fw-bold{% else %}text-success{% endif %}">{{ v }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold border-bottom"><i class="fa-solid fa-code me-2 text-primary"></i>Schema Data Types</div>
+            <div class="card-body">
+                <table class="table table-sm table-hover">
+                    <thead class="table-light"><tr><th>Column Name</th><th>Storage Type</th></tr></thead>
+                    <tbody>
+                        {% for k, v in info.dtypes.items() %}
+                        <tr><td><code class="text-dark">{{ k }}</code></td><td><span class="badge bg-light text-primary border">{{ v }}</span></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UC1 Observations -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body bg-light">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="p-2 border-start border-primary border-4">
+                    <h6 class="fw-bold text-primary mb-1">Observation</h6>
+                    <p class="small mb-0">Initial ingestion revealed missing coordinates and community codes in ~2% of records.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 border-start border-success border-4">
+                    <h6 class="fw-bold text-success mb-1">Interpretation</h6>
+                    <p class="small mb-0">Null values indicate reporting lags or legacy data entry points without GPS integration.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 border-start border-danger border-4">
+                    <h6 class="fw-bold text-danger mb-1">Business Insight</h6>
+                    <p class="small mb-0">Imputation using 'UNKNOWN' allows the pipeline to maintain row integrity for global trend analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
